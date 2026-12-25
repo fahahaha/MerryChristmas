@@ -262,6 +262,8 @@
     .corner { display: none; }
     .big25 { left: 50%; top: 21dvh; transform: translate(-50%, -50%); font-size: 58vw; }
     .rule-orn { margin: 1.1em auto 0; width: 56%; }
+    body.finale h1.script { filter: drop-shadow(0 0 14px rgba(242,198,109,.4)) drop-shadow(0 6px 26px rgba(0,0,0,.45)); }
+    body.finale .zh { text-shadow: 0 0 18px rgba(255,214,140,.45), 0 4px 30px rgba(0,0,0,.6); }
   }
   @media (prefers-reduced-motion: reduce) {
     .grain { animation: none; }
@@ -505,7 +507,7 @@
         len: 9 + rand(ic * 5 + 403) * 20, ph: rand(ic * 5 + 404) * 9
       });
     }
-    var nLights = phone ? 170 : 260;
+    var nLights = phone ? 105 : 260;
     for (var j = 0; j < nLights; j++) {
       var lt = Math.pow(rand(j * 5 + 40), 0.9);
       lights.push({
@@ -514,10 +516,10 @@
         spr: LIGHT_SPRITES[j % LIGHT_SPRITES.length],
         phase: rand(j * 5 + 43) * Math.PI * 2,
         speed: 1.4 + rand(j * 5 + 44) * 2.2,
-        size: 15 + rand(j * 5 + 45) * 18
+        size: phone ? 9 + rand(j * 5 + 45) * 10 : 15 + rand(j * 5 + 45) * 18
       });
     }
-    var turns = 5.25, nG = phone ? 220 : 330;
+    var turns = 5.25, nG = phone ? 140 : 330;
     for (var k = 0; k < nG; k++) {
       var gt = k / (nG - 1);
       garland.push({
@@ -531,13 +533,13 @@
       ["#ff8fa3", "#b3122f"], ["#ffe3a1", "#b97a1e"], ["#bcd9ff", "#2b5ea8"],
       ["#ffd7e6", "#c25b84"], ["#c9f2dd", "#1e7a52"], ["#fff3d6", "#caa25a"]
     ];
-    var nO = phone ? 34 : 48;
+    var nO = phone ? 26 : 48;
     for (var m = 0; m < nO; m++) {
       var ot = 0.06 + Math.pow(rand(m * 9 + 80), 1.15) * 0.86;
       ornaments.push({
         t: ot, ang: rand(m * 9 + 81) * Math.PI * 2,
         r: Math.pow(1 - ot, 0.82) * (0.92 + rand(m * 9 + 82) * 0.12),
-        size: (phone ? 6.4 : 8.0) * (1 - ot * 0.35) * (0.75 + rand(m * 9 + 83) * 0.7),
+        size: (phone ? 5.4 : 8.0) * (1 - ot * 0.35) * (0.75 + rand(m * 9 + 83) * 0.7),
         c: ornColors[m % ornColors.length],
         spr: [SPR.rose, SPR.gold, SPR.ice, SPR.rose, SPR.mint, SPR.warm][m % 6],
         sway: rand(m * 9 + 84) * Math.PI * 2
@@ -559,16 +561,16 @@
         swaySp: 0.5 + Math.random() * 1.1
       });
     }
-    for (var j = 0; j < (phone ? 7 : 11); j++) {
+    for (var j = 0; j < (phone ? 4 : 11); j++) {
       bokeh.push({
         x: Math.random(), y: Math.random() * 0.85,
-        r: 26 + Math.random() * 64,
+        r: (phone ? 18 : 26) + Math.random() * (phone ? 34 : 64),
         spr: [SPR.gold, SPR.rose, SPR.ice][j % 3],
         drift: Math.random() * Math.PI * 2,
-        a: 0.05 + Math.random() * 0.07
+        a: (phone ? 0.025 : 0.05) + Math.random() * (phone ? 0.035 : 0.07)
       });
     }
-    for (var k = 0; k < 130; k++) {
+    for (var k = 0; k < (phone ? 70 : 130); k++) {
       groundGlints.push({ x: Math.random(), y: Math.random(), ph: Math.random() * 9 });
     }
   }
@@ -746,10 +748,12 @@
       [SPR.ice, SPR.white, SPR.mint], [SPR.gold, SPR.rose, SPR.ice]
     ];
     var pal = palettes[Math.floor(Math.random() * palettes.length)];
+    var ph = isPhone();
+    var cntK = ph ? 0.55 : 1, sizeK = ph ? 0.62 : 1, spdK = ph ? 0.78 : 1;
     var i, a, sp;
     if (type === "heart") {
-      var hn = big ? 150 : 110;
-      var k = (big ? 10.5 : 7.5) * (0.45 + Math.min(W, H) / 1400);
+      var hn = Math.round((big ? 150 : 110) * cntK);
+      var k = (big ? 10.5 : 7.5) * (0.45 + Math.min(W, H) / 1400) * spdK;
       for (i = 0; i < hn; i++) {
         var t = (i / hn) * Math.PI * 2;
         var hx = 16 * Math.pow(Math.sin(t), 3);
@@ -760,45 +764,45 @@
           vx: hx * k * inner, vy: hy * k * inner - 14,
           life: 1, decay: 0.30 + Math.random() * 0.10,
           spr: [SPR.rose, SPR.gold, SPR.white, SPR.rose][i % 4],
-          size: 13 + Math.random() * 10, grav: 24, drag: 0.85
+          size: (13 + Math.random() * 10) * sizeK, grav: 24, drag: 0.85
         });
       }
     } else if (type === "willow") {
-      var wn = big ? 95 : 62;
+      var wn = Math.round((big ? 95 : 62) * cntK);
       for (i = 0; i < wn; i++) {
         a = (i / wn) * Math.PI * 2 + Math.random() * 0.3;
-        sp = (big ? 165 : 125) * (0.45 + Math.pow(Math.random(), 0.7) * 0.8);
+        sp = (big ? 165 : 125) * (0.45 + Math.pow(Math.random(), 0.7) * 0.8) * spdK;
         bursts.push({
           x: x, y: y, px: x, py: y,
           vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 34,
           life: 1, decay: 0.15 + Math.random() * 0.09,
           spr: i % 3 ? SPR.gold : SPR.warm,
-          size: 12 + Math.random() * 9, grav: 52, drag: 0.5
+          size: (12 + Math.random() * 9) * sizeK, grav: 52, drag: 0.5
         });
       }
     } else if (type === "ring") {
-      var rn = big ? 90 : 64;
+      var rn = Math.round((big ? 90 : 64) * cntK);
       for (i = 0; i < rn; i++) {
         a = (i / rn) * Math.PI * 2;
-        sp = (big ? 235 : 175) * (0.97 + Math.random() * 0.06);
+        sp = (big ? 235 : 175) * (0.97 + Math.random() * 0.06) * spdK;
         bursts.push({
           x: x, y: y, px: x, py: y,
           vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
           life: 1, decay: 0.5 + Math.random() * 0.15,
-          spr: pal[i % pal.length], size: 10 + Math.random() * 9,
+          spr: pal[i % pal.length], size: (10 + Math.random() * 9) * sizeK,
           grav: 38, drag: 0.8
         });
       }
     } else {
-      var n = big ? 135 : 82;
+      var n = Math.round((big ? 135 : 82) * cntK);
       for (i = 0; i < n; i++) {
         a = (i / n) * Math.PI * 2 + Math.random() * 0.25;
-        sp = (big ? 195 : 145) * (0.35 + Math.pow(Math.random(), 0.6) * 0.95);
+        sp = (big ? 195 : 145) * (0.35 + Math.pow(Math.random(), 0.6) * 0.95) * spdK;
         bursts.push({
           x: x, y: y, px: x, py: y,
           vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 26,
           life: 1, decay: 0.42 + Math.random() * 0.4,
-          spr: pal[i % pal.length], size: 9 + Math.random() * 15,
+          spr: pal[i % pal.length], size: (9 + Math.random() * 15) * sizeK,
           grav: 130, drag: 0.9,
           crackle: type === "crackle" && i % 5 < 2
         });
@@ -807,7 +811,7 @@
     rings.push({ x: x, y: y, r: 4, life: 1 });
     /* the burst lights up the whole night for a heartbeat */
     flash.x = x; flash.y = y;
-    flash.s = Math.min(1.15, flash.s + (big ? 0.85 : 0.45));
+    flash.s = Math.min(ph ? 0.5 : 1.15, flash.s + (big ? (ph ? 0.34 : 0.85) : (ph ? 0.22 : 0.45)));
   }
 
   /* stardust that follows the pointer / comet / sleigh */
@@ -818,12 +822,13 @@
         x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 10,
         vx: (Math.random() - 0.5) * 26, vy: -12 - Math.random() * 30,
         life: 1, decay: 1.05 + Math.random() * 0.85,
-        size: 6 + Math.random() * 12,
+        size: (isPhone() ? 4 : 6) + Math.random() * (isPhone() ? 7 : 12),
         spr: spr || [SPR.gold, SPR.white, SPR.rose][Math.floor(Math.random() * 3)],
         cross: Math.random() < 0.3
       });
     }
-    if (trail.length > 280) trail.splice(0, trail.length - 280);
+    var trailCap = isPhone() ? 150 : 280;
+    if (trail.length > trailCap) trail.splice(0, trail.length - trailCap);
   }
   function launchRocket(tx, ty) {
     rockets.push({
@@ -891,29 +896,29 @@
     goldenUntil = now + 6.5;
     document.body.classList.add("finale");
     setTimeout(function () { document.body.classList.remove("finale"); }, 5600);
-    var shots = isPhone() ? 7 : 10;
+    var shots = isPhone() ? 4 : 10;
     for (var i = 0; i < shots; i++) {
       (function (i) {
         setTimeout(function () {
           var x = W * (0.10 + Math.random() * 0.80);
           var y = H * (0.10 + Math.random() * 0.28);
           launchRocket(x, y);
-        }, i * 240 + Math.random() * 140);
+        }, i * (isPhone() ? 460 : 240) + Math.random() * 140);
       })(i);
     }
-    burst(layout.cx, layout.topY - layout.treeH * 0.02, true, "peony");
+    burst(layout.cx, layout.topY - layout.treeH * 0.02, !isPhone(), "peony");
     rings.push({ x: layout.cx, y: layout.topY - layout.treeH * 0.02, r: 8, life: 1 });
     setTimeout(function () {
       burst(W * 0.16, H * 0.22, true, "willow");
       burst(W * 0.84, H * 0.20, true, "willow");
-    }, 2000);
+    }, isPhone() ? 2400 : 2000);
     setTimeout(function () {
       burst(W * 0.5, H * (isPhone() ? 0.30 : 0.20), true, "heart");
       finaleArp();
-    }, 3350);
+    }, isPhone() ? 3900 : 3350);
     setTimeout(function () {
-      burst(layout.cx, layout.topY - layout.treeH * 0.05, true, "ring");
-    }, 4550);
+      burst(layout.cx, layout.topY - layout.treeH * 0.05, !isPhone(), "ring");
+    }, isPhone() ? 5100 : 4550);
     /* Santa crosses through the finale, bells and all */
     var nowS = (performance.now() - startT) / 1000;
     if (!sleigh) nextSleigh = Math.min(nextSleigh, nowS + 0.6);
@@ -1070,7 +1075,7 @@
     ctx.fillStyle = g2; ctx.fill();
     // moonlit sheen path
     var sheen = ctx.createRadialGradient(layout.cx, layout.baseY + H * 0.03, 0, layout.cx, layout.baseY + H * 0.03, layout.treeR * 2.1);
-    sheen.addColorStop(0, "rgba(255,236,190," + (0.30 + boost * 0.25) + ")");
+    sheen.addColorStop(0, "rgba(255,236,190," + ((0.30 + boost * 0.25) * (isPhone() ? 0.7 : 1)) + ")");
     sheen.addColorStop(1, "rgba(255,236,190,0)");
     ctx.save();
     ctx.translate(layout.cx, layout.baseY + H * 0.03);
@@ -1096,9 +1101,10 @@
       if (Math.abs(vx - layout.cx) < layout.treeR * 1.3) continue;
       var vy = horizon - H * 0.004 + rand(vl * 17 + 10) * H * 0.02;
       var vtw = 0.55 + 0.45 * Math.sin(time * 1.8 + vl * 2.7);
-      ctx.globalAlpha = 0.5 * vtw;
-      ctx.drawImage(SPR.warm, vx - 7, vy - 7, 14, 14);
-      ctx.globalAlpha = 0.9 * vtw;
+      ctx.globalAlpha = (isPhone() ? 0.28 : 0.5) * vtw;
+      var vsz = isPhone() ? 9 : 14;
+      ctx.drawImage(SPR.warm, vx - vsz / 2, vy - vsz / 2, vsz, vsz);
+      ctx.globalAlpha = (isPhone() ? 0.55 : 0.9) * vtw;
       ctx.fillStyle = "#ffd98f";
       ctx.fillRect(vx - 1.3, vy - 1.6, 2.6, 3.2);
     }
@@ -1110,8 +1116,9 @@
       var gl2 = groundGlints[k];
       var gx = gl2.x * W, gy = horizon + H * 0.03 + gl2.y * (H - horizon) * 0.92;
       var tw = Math.max(0, Math.sin(time * 2.2 + gl2.ph * 7));
-      ctx.globalAlpha = tw * tw * 0.75;
-      ctx.drawImage(SPR.white, gx - 5, gy - 5, 10, 10);
+      ctx.globalAlpha = tw * tw * (isPhone() ? 0.42 : 0.75);
+      var gsz2 = isPhone() ? 7 : 10;
+      ctx.drawImage(SPR.white, gx - gsz2 / 2, gy - gsz2 / 2, gsz2, gsz2);
     }
     ctx.restore(); ctx.globalAlpha = 1;
   }
@@ -1212,8 +1219,8 @@
     var haloG = ctx.createRadialGradient(
       layout.cx, layout.baseY - layout.treeH * 0.46, 0,
       layout.cx, layout.baseY - layout.treeH * 0.46, layout.treeR * 2.0);
-    haloG.addColorStop(0, "rgba(255,205,120," + (0.14 * intro + boost * 0.12 + notePulse * 0.07) + ")");
-    haloG.addColorStop(0.55, "rgba(255,180,90," + (0.05 * intro) + ")");
+    haloG.addColorStop(0, "rgba(255,205,120," + ((0.14 * intro + boost * 0.12 + notePulse * 0.07) * (isPhone() ? 0.55 : 1)) + ")");
+    haloG.addColorStop(0.55, "rgba(255,180,90," + (0.05 * intro * (isPhone() ? 0.55 : 1)) + ")");
     haloG.addColorStop(1, "rgba(255,180,90,0)");
     ctx.fillStyle = haloG;
     ctx.fillRect(layout.cx - layout.treeR * 2, layout.baseY - layout.treeH * 1.25,
@@ -1331,7 +1338,7 @@
       var pA = project(gA.t, gA.ang, gA.r, 0.012);
       var pB = project(gB.t, gB.ang, gB.r, 0.012);
       var gfront = 0.15 + ((pB.z + 1) / 2) * 0.85;
-      ctx.strokeStyle = "rgba(242,198,109," + (0.34 * onB * gfront * (1 + boost * 0.7)) + ")";
+      ctx.strokeStyle = "rgba(242,198,109," + ((isPhone() ? 0.22 : 0.34) * onB * gfront * (1 + boost * 0.7)) + ")";
       ctx.beginPath();
       ctx.moveTo(pA.x, pA.y);
       ctx.quadraticCurveTo((pA.x + pB.x) / 2, (pA.y + pB.y) / 2 + 3.5, pB.x, pB.y);
@@ -1347,8 +1354,8 @@
       var pp = project(gp.t, gp.ang, gp.r, 0.012);
       var front = 0.35 + ((pp.z + 1) / 2) * 0.65;
       var twk = 0.75 + 0.25 * Math.sin(time * 3 + gp.phase);
-      var gs = (15 + boost * 12) * pp.s * twk;
-      ctx.globalAlpha = on * front * (0.5 + boost * 0.4);
+      var gs = ((isPhone() ? 9 : 15) + boost * (isPhone() ? 5 : 12)) * pp.s * twk;
+      ctx.globalAlpha = on * front * ((isPhone() ? 0.36 : 0.5) + boost * 0.4);
       ctx.drawImage(SPR.gold, pp.x - gs / 2, pp.y - gs / 2, gs, gs);
     }
 
@@ -1363,10 +1370,10 @@
       var chase = boost > 0.02 ?
         Math.pow(Math.max(0, Math.sin((time - finaleAt) * 2.6 - L.t * 7.5)), 3) * boost : 0;
       pulse = Math.min(1.7, pulse + chase * 1.1 + notePulse * 0.45);
-      var ls = L.size * lp.s * (0.8 + pulse * 0.45) * (1 + boost * 0.7 + chase * 0.8 + notePulse * 0.3);
-      ctx.globalAlpha = intro * lon * front2 * (0.35 + pulse * 0.6) * (1 + boost * 0.35);
+      var ls = L.size * lp.s * (0.8 + pulse * 0.45) * (1 + boost * (isPhone() ? 0.35 : 0.7) + chase * (isPhone() ? 0.4 : 0.8) + notePulse * (isPhone() ? 0.15 : 0.3));
+      ctx.globalAlpha = Math.min(0.85, intro * lon * front2 * (0.35 + pulse * 0.6) * (1 + boost * 0.35) * (isPhone() ? 0.72 : 1));
       ctx.drawImage(L.spr, lp.x - ls / 2, lp.y - ls / 2, ls, ls);
-      ctx.globalAlpha = intro * lon * front2 * pulse;
+      ctx.globalAlpha = Math.min(0.9, intro * lon * front2 * pulse * (isPhone() ? 0.8 : 1));
       ctx.fillStyle = "#fffdf4";
       ctx.beginPath(); ctx.arc(lp.x, lp.y, 1.4 * lp.s, 0, 7); ctx.fill();
     }
@@ -1382,8 +1389,8 @@
       var oo = orns[n], rad2 = oo.o.size * oo.p.s;
       if (oo.p.z > 0.15) {  // each bauble glows softly into the needles
         ctx.save(); ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = 0.16 * intro * (0.6 + notePulse * 0.7);
-        var oh = rad2 * 4.6;
+        ctx.globalAlpha = (isPhone() ? 0.09 : 0.16) * intro * (0.6 + notePulse * 0.7);
+        var oh = rad2 * (isPhone() ? 3.0 : 4.6);
         ctx.drawImage(oo.o.spr, oo.p.x - oh / 2, oo.p.y - oh / 2, oh, oh);
         ctx.restore();
       }
@@ -1413,11 +1420,11 @@
     // the star
     var starY = layout.topY - layout.treeH * 0.028;
     var starX = layout.cx + (pointer.x - 0.5) * -14 * 1.4;
-    var flare = 1 + boost * 1.1 + notePulse * 0.35 + Math.sin(time * 2.1) * 0.05;
+    var flare = 1 + boost * (isPhone() ? 0.7 : 1.1) + notePulse * (isPhone() ? 0.18 : 0.35) + Math.sin(time * 2.1) * 0.05;
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
     /* a pillar of starlight, faint at rest, blazing in the finale */
-    var beamA = (0.028 + boost * 0.30) * starP;
+    var beamA = (0.028 + boost * 0.30) * starP * (isPhone() ? 0.55 : 1);
     var beamG = ctx.createLinearGradient(0, starY, 0, 0);
     beamG.addColorStop(0, "rgba(255,232,175," + beamA + ")");
     beamG.addColorStop(1, "rgba(255,232,175,0)");
@@ -1429,7 +1436,7 @@
     ctx.lineTo(starX + layout.treeR * 0.075, starY);
     ctx.closePath(); ctx.fill();
     var coneG = ctx.createLinearGradient(0, starY, 0, layout.baseY);
-    coneG.addColorStop(0, "rgba(255,226,160," + (0.06 + boost * 0.13) * starP + ")");
+    coneG.addColorStop(0, "rgba(255,226,160," + (0.06 + boost * 0.13) * starP * (isPhone() ? 0.55 : 1) + ")");
     coneG.addColorStop(1, "rgba(255,226,160,0)");
     ctx.fillStyle = coneG;
     ctx.beginPath();
@@ -1437,22 +1444,23 @@
     ctx.lineTo(layout.cx - layout.treeR * 1.02, layout.baseY);
     ctx.lineTo(layout.cx + layout.treeR * 1.02, layout.baseY);
     ctx.closePath(); ctx.fill();
-    var halo = layout.treeR * 0.85 * flare * starP;
-    ctx.globalAlpha = 0.75 * starP;
+    var halo = layout.treeR * (isPhone() ? 0.52 : 0.85) * flare * starP;
+    ctx.globalAlpha = (isPhone() ? 0.48 : 0.75) * starP;
     ctx.drawImage(SPR.gold, starX - halo / 2, starY - halo / 2, halo, halo);
     // horizontal lens streak
-    var streak = ctx.createLinearGradient(starX - layout.treeR * 0.9 * flare, 0, starX + layout.treeR * 0.9 * flare, 0);
+    var streakL = layout.treeR * (isPhone() ? 0.55 : 0.9) * flare;
+    var streak = ctx.createLinearGradient(starX - streakL, 0, starX + streakL, 0);
     streak.addColorStop(0, "rgba(255,220,150,0)");
-    streak.addColorStop(0.5, "rgba(255,238,195," + (0.55 * starP) + ")");
+    streak.addColorStop(0.5, "rgba(255,238,195," + ((isPhone() ? 0.34 : 0.55) * starP) + ")");
     streak.addColorStop(1, "rgba(255,220,150,0)");
     ctx.fillStyle = streak;
-    ctx.fillRect(starX - layout.treeR * 0.9 * flare, starY - 1, layout.treeR * 1.8 * flare, 2);
+    ctx.fillRect(starX - streakL, starY - 1, streakL * 2, 2);
     /* four-point diffraction spikes, like a star seen through a lens */
     for (var spk = 0; spk < 2; spk++) {
-      var spkL = layout.treeR * (spk ? 0.32 : 0.48) * flare;
+      var spkL = layout.treeR * (spk ? 0.32 : 0.48) * flare * (isPhone() ? 0.62 : 1);
       var spkG = ctx.createLinearGradient(0, starY - spkL, 0, starY + spkL);
       spkG.addColorStop(0, "rgba(255,236,190,0)");
-      spkG.addColorStop(0.5, "rgba(255,244,210," + (0.38 * starP) + ")");
+      spkG.addColorStop(0.5, "rgba(255,244,210," + ((isPhone() ? 0.24 : 0.38) * starP) + ")");
       spkG.addColorStop(1, "rgba(255,236,190,0)");
       ctx.save();
       ctx.translate(starX, starY);
@@ -1464,11 +1472,11 @@
       ctx.restore();
     }
     // rotating rays
-    ctx.globalAlpha = 0.5 * starP;
+    ctx.globalAlpha = (isPhone() ? 0.3 : 0.5) * starP;
     ctx.strokeStyle = "rgba(255,230,170,.8)";
     for (var ray = 0; ray < 4; ray++) {
       var ra = time * 0.25 + ray * Math.PI / 2;
-      var rl = layout.treeR * (0.30 + boost * 0.22) * (ray % 2 ? 0.62 : 1);
+      var rl = layout.treeR * ((isPhone() ? 0.2 : 0.30) + boost * 0.22) * (ray % 2 ? 0.62 : 1);
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(starX - Math.cos(ra) * rl, starY - Math.sin(ra) * rl);
@@ -1481,7 +1489,7 @@
     sg.addColorStop(0, "#fffbe9"); sg.addColorStop(0.55, "#f6d488"); sg.addColorStop(1, "#c98a2b");
     ctx.fillStyle = sg;
     ctx.shadowColor = "rgba(242,198,109,.95)";
-    ctx.shadowBlur = 34 * starP;
+    ctx.shadowBlur = (isPhone() ? 16 : 34) * starP;
     starPath(starX, starY, sR, Math.sin(time * 0.6) * 0.06);
     ctx.fill();
     ctx.shadowBlur = 0;
@@ -1492,8 +1500,10 @@
       var cp2 = project(ct, cometP * 5.25 * Math.PI * 2, Math.pow(1 - ct, 0.82), 0.012);
       ctx.save(); ctx.globalCompositeOperation = "lighter";
       ctx.globalAlpha = 0.95;
-      ctx.drawImage(SPR.gold, cp2.x - 55, cp2.y - 55, 110, 110);
-      ctx.drawImage(SPR.white, cp2.x - 22, cp2.y - 22, 44, 44);
+      var cms = isPhone() ? 64 : 110;
+      ctx.drawImage(SPR.gold, cp2.x - cms / 2, cp2.y - cms / 2, cms, cms);
+      var cmw = isPhone() ? 26 : 44;
+      ctx.drawImage(SPR.white, cp2.x - cmw / 2, cp2.y - cmw / 2, cmw, cmw);
       ctx.restore(); ctx.globalAlpha = 1;
       spawnTrail(cp2.x, cp2.y, 2, SPR.gold);
     }
@@ -1516,8 +1526,8 @@
       if (lp.z < 0) continue;
       ry = layout.baseY + (layout.baseY - lp.y) * 0.40 + 5;
       wob = Math.sin(time * 2 + lp.y * 0.05) * 3;
-      ls = L.size * 1.6;
-      ctx.globalAlpha = 0.13 * intro * (0.5 + 0.5 * Math.sin(time * L.speed + L.phase));
+      ls = L.size * (isPhone() ? 1.15 : 1.6);
+      ctx.globalAlpha = (isPhone() ? 0.07 : 0.13) * intro * (0.5 + 0.5 * Math.sin(time * L.speed + L.phase));
       ctx.drawImage(L.spr, lp.x + wob - ls / 2, ry - ls * 0.22, ls, ls * 0.44);
     }
     for (i = 0; i < garland.length; i += 3) {
@@ -1526,13 +1536,14 @@
       if (lp.z < 0) continue;
       ry = layout.baseY + (layout.baseY - lp.y) * 0.40 + 5;
       wob = Math.sin(time * 2.3 + lp.y * 0.06) * 3;
-      ctx.globalAlpha = 0.11 * intro;
-      ctx.drawImage(SPR.gold, lp.x + wob - 13, ry - 5, 26, 10);
+      ctx.globalAlpha = (isPhone() ? 0.06 : 0.11) * intro;
+      var rgs = isPhone() ? 16 : 26;
+      ctx.drawImage(SPR.gold, lp.x + wob - rgs / 2, ry - rgs * 0.19, rgs, rgs * 0.38);
     }
     var starY = layout.topY - layout.treeH * 0.028;
     ry = layout.baseY + (layout.baseY - starY) * 0.40 + 5;
-    var hs = layout.treeR * 0.75;
-    ctx.globalAlpha = 0.16 * intro * starP;
+    var hs = layout.treeR * (isPhone() ? 0.45 : 0.75);
+    ctx.globalAlpha = (isPhone() ? 0.09 : 0.16) * intro * starP;
     ctx.drawImage(SPR.gold, layout.cx - hs / 2, ry - hs * 0.16, hs, hs * 0.32);
     ctx.restore(); ctx.globalAlpha = 1;
   }
@@ -1625,8 +1636,8 @@
   function drawLantern(x, y, s, time, ph) {
     var flick = 0.84 + 0.16 * Math.sin(time * 9 + ph) + 0.07 * Math.sin(time * 23 + ph * 2);
     ctx.save(); ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = 0.32 * flick + boost * 0.14;
-    var gs = 155 * s;
+    ctx.globalAlpha = (0.32 * flick + boost * 0.14) * (isPhone() ? 0.6 : 1);
+    var gs = (isPhone() ? 105 : 155) * s;
     ctx.drawImage(SPR.warm, x - gs / 2, y - 28 * s - gs / 2, gs, gs);
     ctx.restore();
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
@@ -1676,7 +1687,7 @@
   /* golden dust motes drifting up around the tree */
   function buildDust() {
     dust = [];
-    for (var i = 0; i < 70; i++) {
+    for (var i = 0; i < (isPhone() ? 34 : 70); i++) {
       dust.push({
         x: Math.random() * 2 - 1, y: Math.random(),
         ph: Math.random() * 9, sp: 0.014 + Math.random() * 0.03,
@@ -1693,8 +1704,8 @@
       var px = layout.cx + (d.x + Math.sin(time * 0.5 + d.ph) * 0.09) * layout.treeR * 1.7;
       var py = layout.baseY - d.y * layout.treeH * 1.06;
       var tw = 0.5 + 0.5 * Math.sin(time * 1.7 + d.ph * 3);
-      var sz = d.size * (0.8 + boost * 0.7);
-      ctx.globalAlpha = intro * (0.06 + tw * 0.22) * (1 + boost * 0.8);
+      var sz = d.size * (0.8 + boost * 0.7) * (isPhone() ? 0.65 : 1);
+      ctx.globalAlpha = intro * (0.06 + tw * 0.22) * (1 + boost * 0.8) * (isPhone() ? 0.55 : 1);
       ctx.drawImage(SPR.gold, px - sz / 2, py - sz / 2, sz, sz);
     }
     ctx.restore(); ctx.globalAlpha = 1;
@@ -1886,12 +1897,13 @@
       var lp = quadPt([ax, ay], [cxp, cyp], [ex, ey], lt);
       var bob = Math.sin(time * 1.3 + li * 2.2 + (mirror ? 3 : 0)) * 3;
       var tw = 0.65 + 0.35 * Math.sin(time * 2.4 + li * 1.7);
-      var bs = (phone ? 34 : 52) * tw;
-      ctx.globalAlpha = 0.20 * tw;
+      var bs = (phone ? 23 : 52) * tw;
+      ctx.globalAlpha = (phone ? 0.11 : 0.20) * tw;
       ctx.drawImage([SPR.gold, SPR.rose, SPR.ice][li % 3],
                     lp.x - bs / 2, lp.y + 12 + bob - bs / 2, bs, bs);
-      ctx.globalAlpha = 0.85 * tw;
-      ctx.drawImage(SPR.white, lp.x - 5, lp.y + 7 + bob, 10, 10);
+      ctx.globalAlpha = (phone ? 0.55 : 0.85) * tw;
+      var csz = phone ? 7 : 10;
+      ctx.drawImage(SPR.white, lp.x - csz / 2, lp.y + 12 + bob - csz / 2, csz, csz);
     }
     ctx.restore(); ctx.globalAlpha = 1;
     /* the hanging bauble */
@@ -1905,7 +1917,7 @@
       ctx.strokeStyle = "rgba(232,196,118,.75)"; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(bp.x, bp.y); ctx.lineTo(bx, by - br); ctx.stroke();
       ctx.save(); ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.30;
+      ctx.globalAlpha = phone ? 0.17 : 0.30;
       ctx.drawImage(bauble.spr, bx - br * 2.1, by - br * 2.1, br * 4.2, br * 4.2);
       ctx.restore();
       var bg = ctx.createRadialGradient(bx - br * 0.38, by - br * 0.42, br * 0.1, bx, by, br * 1.05);
@@ -2040,8 +2052,8 @@
         tp.x += tp.vx * dt; tp.y += tp.vy * dt; tp.vy -= 12 * dt;
         tp.life -= tp.decay * dt;
         if (tp.life <= 0) { trail.splice(ti, 1); continue; }
-        var ts = tp.size * (0.4 + tp.life * 0.8);
-        ctx.globalAlpha = tp.life * 0.85;
+        var ts = tp.size * (0.4 + tp.life * 0.8) * (isPhone() ? 0.8 : 1);
+        ctx.globalAlpha = tp.life * (isPhone() ? 0.6 : 0.85);
         ctx.drawImage(tp.spr, tp.x - ts / 2, tp.y - ts / 2, ts, ts);
         if (tp.cross) {
           ctx.globalAlpha = tp.life * 0.7;
@@ -2086,11 +2098,13 @@
       if (rk.t >= 1) { burst(rk.tx, rk.ty, true); rockets.splice(r, 1); continue; }
       var e = 1 - Math.pow(1 - rk.t, 2);
       var rx = rk.sx + (rk.tx - rk.sx) * e, ry = rk.sy + (rk.ty - rk.sy) * e;
-      ctx.globalAlpha = 0.9;
-      ctx.drawImage(SPR.warm, rx - 13, ry - 13, 26, 26);
+      ctx.globalAlpha = isPhone() ? 0.7 : 0.9;
+      var rksz = isPhone() ? 17 : 26;
+      ctx.drawImage(SPR.warm, rx - rksz / 2, ry - rksz / 2, rksz, rksz);
       for (var tr = 1; tr <= 5; tr++) {
         ctx.globalAlpha = 0.5 - tr * 0.09;
-        ctx.drawImage(SPR.gold, rx - 7 + (Math.random() - 0.5) * 5, ry + tr * 13 - 7, 14, 14);
+        var rtsz = isPhone() ? 9 : 14;
+        ctx.drawImage(SPR.gold, rx - rtsz / 2 + (Math.random() - 0.5) * 5, ry + tr * 13 - rtsz / 2, rtsz, rtsz);
       }
     }
     for (var i2 = bursts.length - 1; i2 >= 0; i2--) {
@@ -2106,7 +2120,7 @@
           bursts.push({
             x: p.x, y: p.y, px: p.x, py: p.y,
             vx: Math.cos(ca) * cs, vy: Math.sin(ca) * cs,
-            life: 0.55, decay: 1.5, spr: SPR.white, size: 7, grav: 70, drag: 1.1
+            life: 0.55, decay: 1.5, spr: SPR.white, size: isPhone() ? 5 : 7, grav: 70, drag: 1.1
           });
         }
       }
@@ -2114,7 +2128,7 @@
       p.life -= p.decay * dt;
       if (p.life <= 0) { bursts.splice(i2, 1); continue; }
       var flick = 0.7 + 0.3 * Math.sin(time * 26 + i2);
-      ctx.globalAlpha = Math.max(0, p.life) * flick;
+      ctx.globalAlpha = Math.max(0, p.life) * flick * (isPhone() ? 0.78 : 1);
       var bs = p.size * (0.5 + p.life * 0.7);
       ctx.drawImage(p.spr, p.x - bs / 2, p.y - bs / 2, bs, bs);
       ctx.strokeStyle = "rgba(255,240,205," + (p.life * 0.55) + ")";
@@ -2123,10 +2137,10 @@
     }
     for (var g = rings.length - 1; g >= 0; g--) {
       var ring = rings[g];
-      ring.r += dt * 205; ring.life -= dt * 1.7;
+      ring.r += dt * (isPhone() ? 150 : 205); ring.life -= dt * 1.7;
       if (ring.life <= 0) { rings.splice(g, 1); continue; }
-      ctx.globalAlpha = ring.life * 0.32;
-      ctx.strokeStyle = "#ffe9b8"; ctx.lineWidth = 1.6;
+      ctx.globalAlpha = ring.life * (isPhone() ? 0.16 : 0.32);
+      ctx.strokeStyle = "#ffe9b8"; ctx.lineWidth = isPhone() ? 1.1 : 1.6;
       ctx.beginPath(); ctx.arc(ring.x, ring.y, ring.r, 0, 7); ctx.stroke();
     }
     ctx.restore();
@@ -2151,8 +2165,8 @@
       ctx.fillStyle = "#f4f9ff";
       ctx.beginPath(); ctx.arc(fx, fy, fr, 0, 7); ctx.fill();
       if (goldF > 0) {
-        ctx.globalAlpha = goldF * (0.3 + f.z * 0.5);
-        var gsz = fr * 8;
+        ctx.globalAlpha = goldF * (0.3 + f.z * 0.5) * (isPhone() ? 0.55 : 1);
+        var gsz = fr * (isPhone() ? 4.2 : 8);
         ctx.drawImage(SPR.gold, fx - gsz / 2, fy - gsz / 2, gsz, gsz);
       }
       if (f.z > 0.82) {
@@ -2186,12 +2200,12 @@
       ctx.save(); ctx.globalCompositeOperation = "lighter";
       var frad = Math.max(W, H) * 0.75;
       var fg3 = ctx.createRadialGradient(flash.x, flash.y, 0, flash.x, flash.y, frad);
-      fg3.addColorStop(0, "rgba(255,238,200," + (0.20 * flash.s) + ")");
-      fg3.addColorStop(0.4, "rgba(255,220,170," + (0.07 * flash.s) + ")");
+      fg3.addColorStop(0, "rgba(255,238,200," + ((isPhone() ? 0.09 : 0.20) * flash.s) + ")");
+      fg3.addColorStop(0.4, "rgba(255,220,170," + ((isPhone() ? 0.035 : 0.07) * flash.s) + ")");
       fg3.addColorStop(1, "rgba(255,220,170,0)");
       ctx.fillStyle = fg3; ctx.fillRect(0, 0, W, H);
       var gy2 = Math.min(H * 0.97, layout.horizon + (flash.y / H) * H * 0.1 + H * 0.04);
-      ctx.globalAlpha = 0.30 * flash.s;
+      ctx.globalAlpha = (isPhone() ? 0.16 : 0.30) * flash.s;
       ctx.drawImage(SPR.warm, flash.x - W * 0.16, gy2 - H * 0.035, W * 0.32, H * 0.07);
       ctx.restore(); ctx.globalAlpha = 1;
       flash.s *= Math.pow(0.02, dt);
@@ -2203,8 +2217,8 @@
       if (heldS > 0.22) {
         var cpw = Math.min(1, Math.max(0, (heldS - 0.38) / 1.1));
         ctx.save(); ctx.globalCompositeOperation = "lighter";
-        var cgs = 60 + cpw * 150 + Math.sin(time * 9) * 7;
-        ctx.globalAlpha = 0.55 + cpw * 0.4;
+        var cgs = (isPhone() ? 42 : 60) + cpw * (isPhone() ? 82 : 150) + Math.sin(time * 9) * 7;
+        ctx.globalAlpha = isPhone() ? 0.34 + cpw * 0.25 : 0.55 + cpw * 0.4;
         ctx.drawImage(SPR.gold, charge.x - cgs / 2, charge.y - cgs / 2, cgs, cgs);
         ctx.globalAlpha = 0.95;
         ctx.strokeStyle = "rgba(255,233,184,.95)";
@@ -2249,6 +2263,7 @@
     // finale decay
     var sinceFinale = time - finaleAt;
     boost = sinceFinale < 4.5 ? Math.max(0, Math.sin(Math.min(1, sinceFinale / 4.5) * Math.PI)) : 0;
+    if (isPhone()) boost *= 0.55;  /* small screen: additive glow saturates fast */
 
     // motion easing
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 3.2);
@@ -2266,7 +2281,7 @@
       gl.uniform2f(glRes, glCanvas.width, glCanvas.height);
       var bloom = reduced ? 0 :
         Math.sin(Math.min(1, Math.max(0, (time - 1.9) / 1.6)) * Math.PI) * 0.8;
-      gl.uniform1f(glBoost, boost + bloom + notePulse * 0.18);
+      gl.uniform1f(glBoost, (boost + bloom + notePulse * 0.18) * (isPhone() ? 0.6 : 1));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
@@ -2292,7 +2307,7 @@
       for (var wv = 0; wv < 3; wv++) {
         var wp = (sinceFinale - wv * 0.55) / 2.6;
         if (wp < 0 || wp > 1) continue;
-        ctx.globalAlpha = (1 - wp) * 0.4;
+        ctx.globalAlpha = (1 - wp) * (isPhone() ? 0.22 : 0.4);
         ctx.strokeStyle = "#ffe3a8"; ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.ellipse(layout.cx, layout.baseY + H * 0.03,
